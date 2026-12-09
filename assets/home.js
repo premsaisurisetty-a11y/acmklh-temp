@@ -473,5 +473,11 @@ const sortKey = () => 0; // already in date order
 
 
 /* events teaser */
+// show the flat placeholders only if the 3D has not started after a few seconds (no WebGL or a blocked library)
+setTimeout(() => {
+  [document.getElementById('intro'), document.getElementById('stage')].forEach(el => {
+    if (el && !el.classList.contains('ready')) el.classList.add('no3d');
+  });
+}, 3000);
 UI.nextUp(document.getElementById('nextup'));
 document.getElementById('homeEvents').innerHTML = ACM.sorted(-1).filter(e => e.featured && ACM.status(e) === 'past').slice(0, 3).map(e => UI.card(e)).join('');

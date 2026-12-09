@@ -893,6 +893,11 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 
 @media (max-width: 900px) { .tile.mfull { grid-column: span 2 !important; grid-row: span 1 !important; } }
 
+/* 3D placeholders stay hidden while the 3D loads; shown only if the 3D cannot run */
+.intro .fallback, .stage .fallback { opacity: 0; transition: opacity .4s ease; }
+.no3d .fallback { opacity: 1; }
+.intro .fallback { font-size: clamp(48px, 11vw, 200px); white-space: nowrap; }
+
 /* ================= dark theme (navy from the logo; sky blue and warm logo accents kept readable) ================= */
 :root[data-theme="dark"] {
   --paper: #0D1828; --paper-2: #14253C; --surface: #132339;
