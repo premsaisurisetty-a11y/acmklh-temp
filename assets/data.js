@@ -201,14 +201,17 @@ const TEAMS = {
     label: 'Present Team',
     // photo: path to a square head-and-shoulders picture in img/team/ (optional; initials are shown without one)
     members: [
-      { name: 'Samrat Reddy', role: 'Chairperson', photo: 'img/team/samrat-reddy.jpg', linkedin: '' },
-      { name: 'Shreyas Panjala', role: 'Vice Chair', photo: 'img/team/shreyas-panjala.jpg', linkedin: '' },
-      { name: 'Yashwanth Yalamanchili', role: 'Treasurer & Events Head', photo: 'img/team/yashwanth-yalamanchili.jpg', linkedin: '' },
-      { name: 'Prem Sai Surisetti', role: 'Webmaster', photo: 'img/team/prem-sai-surisetti.jpg', linkedin: '' },
-      { name: 'Mohammad Rehan', role: 'Technical Head', photo: 'img/team/mohammad-rehan.jpg', linkedin: '' },
-      { name: 'D Moksha Siva Sai', role: 'PR & Social Media Head', photo: 'img/team/d-moksha-siva-sai.jpg', linkedin: '' },
-      { name: 'V Uthejitha', role: 'Creative & Design Head', photo: 'img/team/v-uthejitha.jpg', linkedin: '' },
-      { name: 'Bhavagna Sai Reddy', role: 'Membership Chair', photo: 'img/team/bhavagna-sai-reddy.jpg', linkedin: '' }
+      { name: 'Samrat Reddy', role: 'Chairperson', photo: 'img/team/samrat-reddy.jpg', linkedin: 'https://www.linkedin.com/in/samrat-reddy/' },
+      { name: 'Shreyas Panjala', role: 'Vice Chair', photo: 'img/team/shreyas-panjala.jpg', linkedin: 'https://www.linkedin.com/in/shreyas-panjala/' },
+      { name: 'Yashwanth Yalamanchili', role: 'Treasurer & Events Head', photo: 'img/team/yashwanth-yalamanchili.jpg', linkedin: 'https://www.linkedin.com/in/yashwanth-yalamanchili-b483783b5/' },
+      { name: 'Prem Sai Surisetti', role: 'Webmaster', photo: 'img/team/prem-sai-surisetti.jpg', linkedin: 'https://www.linkedin.com/in/prem-sai-surisetti/' },
+      { name: 'Mohammad Rehan', role: 'Technical Head', photo: 'img/team/mohammad-rehan.jpg', linkedin: 'https://www.linkedin.com/in/mohammad-rehan-6b0641287/' },
+      { name: 'D Moksha Siva Sai', role: 'PR & Social Media Head', photo: 'img/team/d-moksha-siva-sai.jpg', linkedin: 'https://www.linkedin.com/in/d-moksha-siva-sai-9677b23a2/' },
+      { name: 'V Uthejitha', role: 'Creative & Design Head', photo: 'img/team/v-uthejitha.jpg', linkedin: 'https://www.linkedin.com/in/uthejitha-reddy/' },
+      { name: 'Bhavagna Sai Reddy', role: 'Membership Chair', photo: 'img/team/bhavagna-sai-reddy.jpg', linkedin: 'https://www.linkedin.com/in/bhavagna-sai-reddy/' },
+      { name: 'Nihal Metuku', role: 'Secretary', photo: 'img/team/nihal-metuku.jpg', linkedin: 'https://www.linkedin.com/in/nihal-metuku-1021a9275/' },
+      { name: 'Karthik Reddy', role: 'Operations and Logistics Head', photo: 'img/team/karthik-reddy.jpg', linkedin: 'https://www.linkedin.com/in/karthik-reddy-16a875427/' },
+      { name: 'Sai Prasanna', role: 'Outreach and Sponsorship Head', photo: 'img/team/sai-prasanna.jpg', linkedin: '' }
     ]
   },
   previous: {
@@ -234,6 +237,29 @@ const TEAMS = {
     ]
   }
 };
+/* Present Team display order, by role. Members are sorted automatically into this order,
+   so new people can be added anywhere in the list above. */
+const ROLE_ORDER = [
+  /^chair/i,                      // Chair
+  /^vice/i,                       // Vice Chair
+  /treasurer/i,                   // Treasurer (placed before the Secretary at the chapter's request)
+  /secretary/i,                   // Secretary
+  /membership/i,                  // Membership Chair
+  /webmaster/i,                   // Webmaster
+  /event|programm/i,              // Events and Programming Head
+  /operation|logistic/i,          // Operations and Logistics Head
+  /outreach|sponsor/i,            // Outreach and Sponsorships Head
+  /\bpr\b|social/i,              // PR and Social Media Head
+  /technical/i,                   // Technical Head
+  /design|creative/i              // Design and Creative Head
+];
+(function () {
+  const rank = m => { const i = ROLE_ORDER.findIndex(re => re.test(m.role)); return i < 0 ? ROLE_ORDER.length : i; };
+  const list = TEAMS.present.members;
+  const pos = new Map(list.map((m, i) => [m, i]));
+  list.sort((a, b) => rank(a) - rank(b) || pos.get(a) - pos.get(b));
+})();
+
 const FACULTY = [
   { name: 'Dr. L. Koteswara Rao', role: 'Advisor' },
   { name: 'Dr. Muniraju Naidu V', role: 'Faculty Sponsor' },
