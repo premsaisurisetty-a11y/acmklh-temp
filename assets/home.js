@@ -191,7 +191,7 @@ const sortKey = () => 0; // already in date order
 
   function showTip(i) {
     const e = BAR_EV[i];
-    tip.innerHTML = `<span class="mono">${e[1]} ${e[0]} · ${e[3]}</span><strong>${e[2]}</strong><small>${e[4]} · ${e[5]} ${/^\d/.test(e[5]) ? 'attended' : ''}</small>`;
+    tip.innerHTML = `<span class="mono">${e[1]} ${e[0]} · ${e[3]}</span><strong>${e[2]}</strong><small>${e[4]}${e[5] ? ` · ${e[5]} ${/^\d/.test(e[5]) ? 'attended' : ''}` : ''}</small>`;
     tip.classList.add('on');
     const r = stage.getBoundingClientRect();
     const tw = tip.offsetWidth || 240, th = tip.offsetHeight || 96;

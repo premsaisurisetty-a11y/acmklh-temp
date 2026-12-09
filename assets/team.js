@@ -1,4 +1,4 @@
-/* Team page: Present / Previous dropdown and 3D dice whose side face links to LinkedIn */
+/* Team page: Present / Previous dropdown and portrait cards (black and white, colour on hover) */
 (function () {
   const grid = document.getElementById('teamgrid');
   const btn = document.getElementById('ddBtn');
@@ -14,44 +14,32 @@
   listEl.innerHTML = keys.map(k => `<li role="option" id="opt-${k}" data-k="${k}" aria-selected="${k === current}">${TEAMS[k].label}<span>${TEAMS[k].members.length} ${TEAMS[k].members.length === 1 ? 'person' : 'people'}</span></li>`).join('');
   const opts = [...listEl.querySelectorAll('li')];
 
+  // one portrait card: black-and-white photo, wavy edge, name panel, LinkedIn icon
+  const WAVE = '<svg class="tc-wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C 60 2, 110 4, 170 12 S 300 24, 400 8 L400 24 L0 24 Z"/></svg>';
+  function card(m, i) {
+    const li = m.linkedin
+      ? `<a class="tc-li" href="${m.linkedin}" target="_blank" rel="noopener" aria-label="${ACM.esc(m.name)} on LinkedIn">${LI}</a>` : '';
+    const pic = m.photo
+      ? `<img src="${m.photo}" alt="${ACM.esc(m.name)}" loading="lazy">`
+      : `<span class="tc-initials" aria-hidden="true">${m.initials || initials(m.name)}</span>`;
+    return `<article class="tcard" style="--i:${i}">
+      <div class="tc-photo">${pic}${WAVE}</div>
+      <div class="tc-info"><h3>${ACM.esc(m.name)}</h3><span>${ACM.esc(m.role)}</span>${li}</div>
+    </article>`;
+  }
+
   function show(k, animate) {
     current = k;
     btn.querySelector('.lbl').textContent = TEAMS[k].label;
     opts.forEach(o => o.setAttribute('aria-selected', String(o.dataset.k === k)));
     note.textContent = TEAMS[k].note || '';
     const draw = () => {
-      // balance the rows: up to 6 in one row, otherwise split evenly over two rows
-      const n = TEAMS[k].members.length;
-      grid.style.setProperty('--cols', n <= 6 ? Math.max(n, 3) : Math.ceil(n / 2));
-      grid.innerHTML = TEAMS[k].members.map(m => {
-        const href = m.linkedin || CHAPTER_LINKEDIN;
-        const label = m.linkedin ? `${m.name} on LinkedIn` : `ACM KLH on LinkedIn (profile for ${m.name} coming soon)`;
-        return `<div class="member" tabindex="0">
-          <div class="cube-wrap"><div class="cube">
-            <div class="face top"></div>
-            ${m.linkedin ? `<div class="face right li"><a href="${href}" aria-label="${ACM.esc(label)}" tabindex="-1">${LI}</a></div>` : '<div class="face right li" aria-hidden="true"></div>'}
-            ${m.photo ? `<div class="face front photo"><img src="${m.photo}" alt="${ACM.esc(m.name)}" loading="lazy"></div>` : `<div class="face front">${m.initials || initials(m.name)}</div>`}
-          </div></div>
-          <h3>${ACM.esc(m.name)}</h3><span class="mono">${ACM.esc(m.role)}</span>
-        </div>`;
-      }).join('');
-      sizeCubes();
-      grid.querySelectorAll('.member').forEach(el => {
-        el.addEventListener('click', ev => {
-          if (ev.target.closest('a')) return;           // let the LinkedIn link work
-          const wasOpen = el.classList.contains('open');
-          grid.querySelectorAll('.member.open').forEach(x => x.classList.remove('open'));
-          if (!wasOpen) el.classList.add('open');
-        });
-        el.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const a = el.querySelector('a'); if (el.classList.contains('open') && a) a.click(); else el.classList.add('open'); } });
-      });
+      grid.innerHTML = TEAMS[k].members.map(card).join('');
       grid.classList.remove('swapping');
     };
     if (animate && !reduce) { grid.classList.add('swapping'); setTimeout(draw, 220); } else draw();
     try { history.replaceState(null, '', location.pathname + (k === 'present' ? '' : '?team=' + k)); } catch (e) { /* ignore */ }
   }
-  function sizeCubes() { grid.querySelectorAll('.cube-wrap').forEach(w => w.style.setProperty('--s', w.clientWidth + 'px')); }
-  addEventListener('resize', sizeCubes);
 
   // dropdown behaviour (click, arrow keys, Enter, Escape)
   let focusIdx = 0;
@@ -68,6 +56,6 @@
   });
   document.addEventListener('click', e => { if (!e.target.closest('.dd')) close(); });
 
-  document.getElementById('faculty').innerHTML = FACULTY.map(f => `<div><b>${ACM.esc(f.name)}</b><span>${ACM.esc(f.role)}</span></div>`).join('');
+  document.getElementById('faculty').innerHTML = FACULTY.map(card).join('');
   show(current, false);
 })();

@@ -25,7 +25,7 @@
     ['Attendance', e.attendance],
     ...Object.entries(e.details || {}),
     ['Organised by', 'ACM KLH Bachupally Student Chapter']
-  ];
+  ].filter(r => r[1]);
   const hero = e.photo
     ? `<div class="ed-hero"><img src="${e.photo}" alt="${ACM.esc(e.title)}" data-full="${e.photo}" data-cap="${ACM.esc(e.title)} · ${ACM.label(e)}"></div>`
     : `<div class="ed-hero ph t-${e.type}" aria-hidden="true">${UI.initials(e.short || e.title)}</div>`;

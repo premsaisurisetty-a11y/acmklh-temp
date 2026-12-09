@@ -41,10 +41,16 @@ const EVENTS = [
     body: ["The ACM Student Chapter at KLH Bachupally celebrated International Women's Day to honour the strength, resilience and achievements of women. Students, faculty and staff came together for inspiring speeches, cultural performances and artistic expressions.",
            'The celebration emphasised gender equality and empowerment, encouraging participants to reflect on the progress made and the journey ahead, and fostered a more inclusive and supportive academic environment.'],
     details: {} },
-  { id: 'fintech-technical-requirements-2024', title: 'FinTech Technical Requirements: Guest Lecture', start: '2024-03-28', type: 'Talk', venue: 'KLH Bachupally Campus', attendance: '120+',
+  { id: 'fintech-technical-requirements-2024', title: 'FinTech Technical Requirements: Guest Lecture', start: '2024-03-28', type: 'Talk', venue: 'KLH Bachupally Campus', attendance: '120+', photo: 'img/fintech-lecture-2024.jpg',
     body: ['The Department of CSE, in collaboration with ACM, conducted a session on the technical requirements of FinTech companies, introducing students to early-stage FinTech challenges and the skills they demand.',
            'Topics such as secure payment systems, APIs, blockchain and regulatory compliance were discussed, helping students gain industry-oriented knowledge and clarity about careers in the sector.'],
-    details: { 'Organised with': 'Department of Computer Science and Engineering' } },
+    details: { Speaker: 'Sri Venkata Satya Krishna', 'Organised with': 'Department of Computer Science and Engineering' } },
+  { id: 'linux-installation-2024', title: 'Parallel Linux Installation: A Guide for Windows and Mac Users', short: 'Parallel Linux Installation', start: '2024-03-21', type: 'Workshop', venue: 'KLH Bachupally Campus', attendance: '', photo: 'img/linux-installation-2024.jpg', pending: true,
+    body: ['A hands-on session that walked students through installing Linux alongside their existing Windows or macOS setup, so they could work in a Linux environment without giving up their current system.',
+           'A full write-up of this event will be added soon.'], details: { Format: 'Hands-on session' } },
+  { id: 'hackathon-ecosystem-2024', title: 'Empowering the Hackathon Ecosystem', start: '2024-04-10', type: 'Talk', venue: 'KLH Bachupally Campus', attendance: '', photo: 'img/hackathon-ecosystem-2024.jpg', pending: true,
+    body: ['A chapter session focused on growing the hackathon culture on campus and helping students take part in, and build for, hackathons.',
+           'A full write-up of this event will be added soon.'], details: {} },
   { id: 'agm-2024', title: '1st Annual General Meeting', start: '2024-04-23', type: 'Meeting', venue: 'KLH Bachupally Campus', attendance: 'Members only',
     body: ['The ACM Student Chapter at KLH Bachupally held its first Annual General Meeting to review the chapter’s progress and achievements.',
            'The meeting included presentations on past events and future goals, and recognised active members, strengthening collaboration and leadership within the chapter.'],
@@ -57,10 +63,10 @@ const EVENTS = [
     body: ['KLH Bachupally Campus organised a five-day Tree Plantation Drive to promote environmental awareness and sustainability, with students and faculty planting saplings across the university grounds.',
            'The initiative resulted in more than 200 saplings being planted, reinforcing the importance of ecological responsibility and contributing to a greener campus.'],
     details: { Duration: 'Five days', Saplings: '200+' } },
-  { id: 'national-space-day-2024', title: 'National Space Day 2024 Celebrations', start: '2024-08-23', type: 'Competition', venue: 'KLH Bachupally Campus', attendance: '200+',
+  { id: 'national-space-day-2024', title: 'National Space Day 2024 Celebrations', start: '2024-08-23', type: 'Competition', venue: 'KLH Bachupally Campus', attendance: '200+', photo: 'img/space-day-2024.jpg',
     body: ['KLH Bachupally Campus celebrated National Space Day 2024 with a series of academic and creative competitions, including a quiz, a model-making contest and essay writing, to spread awareness of space science, exploration and India’s achievements in the space sector.',
            'Students demonstrated innovation, scientific thinking and enthusiasm for space research, and the celebrations inspired many to explore careers and research opportunities in space science and technology.'],
-    details: { Competitions: 'Quiz, model making, essay writing' } },
+    details: { Competitions: 'Quiz, model making, essay writing', 'Model making and essay writing': '16 August 2024', Quiz: '23 August 2024' } },
   { id: 'azure-developer-day-2024', title: 'Azure Developer Day at Microsoft Hyderabad', start: '2024-09-07', type: 'Workshop', venue: 'Microsoft Hyderabad Office', attendance: '50+',
     body: ['ACM KLH organised Azure Developer Day at the Microsoft Hyderabad office, giving students hands-on exposure to cloud and AI technologies.',
            'Sessions on Azure AI Studio and cloud integration, led by Microsoft experts, strengthened participants’ technical skills and industry awareness.'],
@@ -69,7 +75,7 @@ const EVENTS = [
     body: ['The ACM Student Chapter organised a Blood Donation and Social Welfare Camp emphasising community service and social responsibility.',
            'With active participation from students and faculty, the camp contributed to local healthcare needs and inspired students to take part in social initiatives.'],
     details: {} },
-  { id: 'responsible-safe-ai-2024', title: 'Responsible and Safe AI: Expert Talk', start: '2024-09-20', type: 'Talk', venue: 'KLH Bachupally Campus', attendance: '150+',
+  { id: 'responsible-safe-ai-2024', title: 'Responsible and Safe AI: Expert Talk', start: '2024-09-20', type: 'Talk', venue: 'KLH Bachupally Campus', attendance: '150+', photo: 'img/responsible-ai-talk.jpg',
     body: ['As part of the ACM Eminent Speaker Program, Prof. Ponnurangam Kumaraguru delivered a session on Responsible and Safe AI, focusing on ethical AI, safety considerations and the real-world implications of artificial intelligence.',
            'The interactive talk encouraged student participation through discussions and activities, made complex AI concepts accessible, and inspired students to adopt ethical practices in technology development.'],
     details: { Speaker: 'Prof. Ponnurangam Kumaraguru', Programme: 'ACM Eminent Speaker Program' } },
@@ -217,10 +223,10 @@ const TEAMS = {
   previous: {
     label: 'Previous Team',
     members: [
-      { name: 'Bobba Thambi Aashish', initials: 'BA', role: 'President', linkedin: '' },
-      { name: 'Balaji Ummaneni', role: 'Vice President', linkedin: '' },
-      { name: 'Virinchi Deevi', role: 'Secretary', linkedin: '' },
-      { name: 'U Senthil Kumar', initials: 'SK', role: 'Treasurer', linkedin: '' },
+      { name: 'Bobba Thambi Aashish', initials: 'BA', photo: 'img/team/founding/bobba-thambi-aashish.jpg', role: 'President', linkedin: '' },
+      { name: 'Balaji Ummaneni', photo: 'img/team/founding/balaji-ummaneni.jpg', role: 'Vice President', linkedin: '' },
+      { name: 'Virinchi Deevi', photo: 'img/team/founding/virinchi-deevi.jpg', role: 'Secretary', linkedin: '' },
+      { name: 'U Senthil Kumar', initials: 'SK', photo: 'img/team/founding/u-senthil-kumar.jpg', role: 'Treasurer', linkedin: '' },
       { name: 'Nisanth', role: 'Member', linkedin: '' },
       { name: 'Sameer', role: 'Member', linkedin: '' }
     ]
@@ -229,11 +235,11 @@ const TEAMS = {
     label: 'Founding Team',
     note: 'Office bearers as listed on the chapter\u2019s first website.',
     members: [
-      { name: 'Bobba Thambi Aashish', initials: 'BA', role: 'ACM President', linkedin: '' },
-      { name: 'Balaji Ummaneni', role: 'Vice-Chairperson', linkedin: '' },
-      { name: 'Virinchi Deevi', role: 'Treasurer', linkedin: '' },
-      { name: 'U Senthil Kumar', initials: 'SK', role: 'Webmaster', linkedin: '' },
-      { name: 'Joshitha Satya Koyyana', role: 'Membership Head', linkedin: '' }
+      { name: 'Bobba Thambi Aashish', initials: 'BA', photo: 'img/team/founding/bobba-thambi-aashish.jpg', role: 'ACM President', linkedin: '' },
+      { name: 'Balaji Ummaneni', photo: 'img/team/founding/balaji-ummaneni.jpg', role: 'Vice-Chairperson', linkedin: '' },
+      { name: 'Virinchi Deevi', photo: 'img/team/founding/virinchi-deevi.jpg', role: 'Treasurer', linkedin: '' },
+      { name: 'U Senthil Kumar', initials: 'SK', photo: 'img/team/founding/u-senthil-kumar.jpg', role: 'Webmaster', linkedin: '' },
+      { name: 'Joshitha Satya Koyyana', photo: 'img/team/founding/joshitha-satya-koyyana.jpg', role: 'Membership Head', linkedin: '' }
     ]
   }
 };
@@ -261,9 +267,9 @@ const ROLE_ORDER = [
 })();
 
 const FACULTY = [
-  { name: 'Dr. L. Koteswara Rao', role: 'Advisor' },
-  { name: 'Dr. Muniraju Naidu V', role: 'Faculty Sponsor' },
-  { name: 'Dr. SreeramaMurthy K', role: 'Faculty Sponsor' }
+  { name: 'Dr. L. Koteswara Rao', role: 'Advisor', photo: 'img/faculty/l-koteswara-rao.jpg' },
+  { name: 'Dr. Muniraju Naidu V', role: 'Faculty Sponsor', photo: 'img/faculty/muniraju-naidu-v.jpg' },
+  { name: 'Dr. SreeramaMurthy K', role: 'Faculty Sponsor', photo: 'img/faculty/sreeramamurthy-k.jpg' }
 ];
 
 /* ---------------- helpers shared by the pages ---------------- */

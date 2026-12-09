@@ -898,6 +898,63 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .no3d .fallback { opacity: 1; }
 .intro .fallback { font-size: clamp(48px, 11vw, 200px); white-space: nowrap; }
 
+/* contact map */
+.map { margin: 18px 0 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 7; background: var(--paper-2); }
+.map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 720px) { .map { aspect-ratio: 4 / 3; } }
+
+/* team dice: sit straight, turn to the LinkedIn face on hover/tap */
+.cube { transform: none; }
+.member:hover .cube, .member:focus-within .cube, .member.open .cube { transform: rotateY(-90deg); }
+
+/* faculty photos */
+.faculty div { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; }
+.faculty div p { margin: 0; }
+.faculty img { width: 72px; height: 72px; flex: none; object-fit: cover; object-position: center top; border: 1px solid var(--cobalt); }
+@media (max-width: 720px) { .faculty img { width: 60px; height: 60px; } }
+
+/* larger team photos and faculty photos */
+.team { column-gap: 36px; row-gap: 48px; }
+.cube-wrap { width: min(80%, 230px); margin: 14px 0 10px 4px; }
+.member h3 { font-size: 19px; }
+.member .mono { font-size: 12.5px; }
+.faculty div { flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 24px; }
+.faculty img { width: 190px; height: 190px; }
+@media (max-width: 1000px) { .cube-wrap { width: min(82%, 210px); } }
+@media (max-width: 720px) { .faculty div { flex-direction: row; align-items: center; } .faculty img { width: 96px; height: 96px; } }
+@media (max-width: 520px) { .team { column-gap: 16px; row-gap: 32px; } .cube-wrap { width: 82%; } .member h3 { font-size: 16px; } .member .mono { font-size: 11px; } }
+
+/* ---------- team and faculty portrait cards ---------- */
+.tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; transition: opacity .25s ease; }
+.tcards.swapping { opacity: 0; }
+.tcards.fac { margin-top: 32px; }
+.tcard { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); overflow: hidden;
+  transition: border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+  animation: tcIn .6s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 50ms); }
+.tcard::before { content: ""; position: absolute; inset: auto -30% -40% -30%; height: 70%; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--signal) 28%, transparent), transparent); transition: opacity .4s ease; }
+.tc-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); z-index: 1; }
+.tc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+  transform: scale(1.001); transition: filter .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.tc-initials { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: clamp(64px, 9vw, 120px); color: var(--ink-2); }
+.tc-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 22px; fill: var(--surface); }
+.tc-info { position: relative; z-index: 1; padding: 18px 56px 22px 24px; min-height: 92px; }
+.tc-info h3 { font-family: var(--font-body); font-weight: 800; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink); }
+.tc-info span { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--signal); }
+.tc-li { position: absolute; top: 20px; right: 22px; color: var(--ink-2); transition: color .25s ease, transform .25s ease; }
+.tc-li svg { width: 18px; height: 18px; display: block; }
+.tc-li:hover, .tc-li:focus-visible { color: #0A66C2; transform: scale(1.12); }
+.tcard:hover, .tcard:focus-within { border-color: color-mix(in srgb, var(--signal) 45%, var(--rule)); box-shadow: 0 26px 50px -28px color-mix(in srgb, var(--signal) 45%, rgba(13,24,40,.5)); transform: translateY(-4px); }
+.tcard:hover::before, .tcard:focus-within::before { opacity: 0; }
+.tcard:hover .tc-photo img, .tcard:focus-within .tc-photo img { transform: scale(1.04); }
+@keyframes tcIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1000px) { .tcards { gap: 20px; } .tc-info h3 { font-size: 19px; } }
+@media (max-width: 720px) { .tcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .tc-info { padding: 12px 36px 14px 14px; min-height: 0; } .tc-info h3 { font-size: 15px; margin-bottom: 5px; } .tc-info span { font-size: 9.5px; letter-spacing: .08em; } .tc-li { top: 13px; right: 12px; } .tc-li svg { width: 15px; height: 15px; } .tc-wave { height: 14px; } }
+@media (prefers-reduced-motion: reduce) { .tcard, .tc-photo img { animation: none; transition: none; } }
+/* team and faculty roles in the logo's light blue */
+.tc-info span { color: #1593DA; }
+:root[data-theme="dark"] .tc-info span { color: #5CC6F7; }
+
 /* ================= dark theme (navy from the logo; sky blue and warm logo accents kept readable) ================= */
 :root[data-theme="dark"] {
   --paper: #0D1828; --paper-2: #14253C; --surface: #132339;
