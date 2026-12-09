@@ -25,7 +25,7 @@
     [2026, '14 Feb 2026', 'event', 'IIT Hyderabad Annual Summit', 'Chapter members take part in the annual summit at IIT Hyderabad.', '', 'img/iit-hyderabad-summit-2026.jpg'],
     [2026, '27–28 Feb 2026', 'event', 'ACM AI Student Summit', 'A two-day AI hackathon hosted on our campus.', '100+ participants', 'img/ai-student-summit-2026.jpg'],
     [2026, '5–8 Aug 2026', 'event', 'Architecture to Cloud', 'A five-day international workshop with Dr. IR. Malathy Batumalay, INTI International University.', '150+ attended', 'img/architecture-to-cloud-2026.jpg'],
-    [2026, '31 Oct 2026', 'milestone', 'ACM India Industry Day 2026', 'Organised with ACM India to bring students, faculty and industry together.', 'Open to all', ''],
+    [2026, '31 Oct 2026', 'milestone', 'ACM India Industry Day 2026', 'Organised with ACM India to bring students, faculty and industry together.', 'Open to all', 'img/industry-day-2026.jpg'],
     [2026, '31 Oct 2026', 'award', 'ACM Student Chapter Awards, TS & AP', 'Seven honours for chapters, student leaders and faculty mentors across both states.', '7 award categories', '']
   ];
   const LABEL = { milestone: 'Milestone', event: 'Event', award: 'Award', outreach: 'Outreach' };

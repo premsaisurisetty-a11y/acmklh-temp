@@ -29,7 +29,7 @@
         return `<div class="member" tabindex="0">
           <div class="cube-wrap"><div class="cube">
             <div class="face top"></div>
-            <div class="face right li"><a href="${href}" aria-label="${ACM.esc(label)}" tabindex="-1">${LI}</a></div>
+            ${m.linkedin ? `<div class="face right li"><a href="${href}" aria-label="${ACM.esc(label)}" tabindex="-1">${LI}</a></div>` : '<div class="face right li" aria-hidden="true"></div>'}
             ${m.photo ? `<div class="face front photo"><img src="${m.photo}" alt="${ACM.esc(m.name)}" loading="lazy"></div>` : `<div class="face front">${m.initials || initials(m.name)}</div>`}
           </div></div>
           <h3>${ACM.esc(m.name)}</h3><span class="mono">${ACM.esc(m.role)}</span>
@@ -43,7 +43,7 @@
           grid.querySelectorAll('.member.open').forEach(x => x.classList.remove('open'));
           if (!wasOpen) el.classList.add('open');
         });
-        el.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const a = el.querySelector('a'); if (el.classList.contains('open')) a.click(); else el.classList.add('open'); } });
+        el.addEventListener('keydown', ev => { if (ev.key === 'Enter') { const a = el.querySelector('a'); if (el.classList.contains('open') && a) a.click(); else el.classList.add('open'); } });
       });
       grid.classList.remove('swapping');
     };

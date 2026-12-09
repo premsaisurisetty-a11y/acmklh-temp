@@ -187,14 +187,14 @@ const EVENTS = [
   { id: 'microsoft-hackathon-2026', title: 'Hackathon with Microsoft Hyderabad', start: '2026-09-27', type: 'Hackathon', venue: 'KLH Bachupally Campus', attendance: '100+', pending: true,
     body: ['A hackathon run with Microsoft Hyderabad at the KLH Bachupally Campus on 27 September 2026.',
            'A full write-up of this event will be added soon.'], details: { 'In collaboration with': 'Microsoft Hyderabad' } },
-  { id: 'acm-india-industry-day-2026', title: 'ACM India Industry Day 2026', start: '2026-10-31T09:00', type: 'Summit', venue: 'KLH University, Bowrampet Campus', attendance: 'Open to all', featured: true,
+  { id: 'acm-india-industry-day-2026', title: 'ACM India Industry Day 2026', start: '2026-10-31T09:00', type: 'Summit', venue: 'KLH University, Bowrampet Campus', attendance: 'Open to all', featured: true, photo: 'img/industry-day-2026.jpg',
     body: ['ACM India Industry Day 2026 was an annual symposium, jointly organised by ACM India and the KLH University Bachupally ACM Student Chapter, that brought together industry leaders, academic scholars, researchers and student innovators to bridge the gap between classroom theory and industrial practice.',
            'The day featured expert talks, panel discussions, a student spotlight, a project expo where student teams demonstrated software and machine-learning prototypes, Ask-Me-Anything sessions and industry networking. Entry was free for students, faculty, researchers and professionals.'],
     details: { 'Organised with': 'ACM India', Programme: 'Talks, panels, project expo, AMA sessions, networking', Entry: 'Free' } }
 ];
 
 /* ---------------- Team ---------------- */
-// linkedin: add each member's profile URL. Until then the LinkedIn button opens the chapter page.
+// linkedin: each member's profile URL. Leave it '' to show a blank side on that member's cube.
 const CHAPTER_LINKEDIN = 'https://www.linkedin.com/company/klhbachupallyacm/';
 const TEAMS = {
   present: {
