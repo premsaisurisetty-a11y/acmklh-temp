@@ -76,12 +76,14 @@
       </div>
       <div class="status-tabs" role="group" aria-label="Show events by time">
         <button type="button" data-s="all" aria-pressed="true">All <b>0</b></button>
+        <button type="button" data-s="flagship" aria-pressed="false">Flagship <b>0</b></button>
         <button type="button" data-s="past" aria-pressed="false">Past <b>0</b></button>
         <button type="button" data-s="present" aria-pressed="false">Present <b>0</b></button>
         <button type="button" data-s="future" aria-pressed="false">Future <b>0</b></button>
       </div>
       <p class="results-line" id="resultsLine" aria-live="polite"></p>
       <div class="egrid" id="egrid"></div>
+      <nav class="epager" id="epager" aria-label="Event pages"></nav>
 
       <!-- Event posters: keep or remove after checking with Samrat (delete from here to the end of the .posters block) -->
       <div class="sub-head" id="posters">

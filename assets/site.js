@@ -63,8 +63,8 @@ const UI = (() => {
       return safe.replace(re, '<mark>$1</mark>');
     };
     const pic = e.photo
-      ? `<div class="eimg"><span class="st ${st}">${STATUS[st]}</span><img src="${e.photo}" alt="" loading="lazy"></div>`
-      : `<div class="eimg ph"><span class="st ${st}">${STATUS[st]}</span>${initials(e.short || e.title)}</div>`;
+      ? `<div class="eimg"><span class="st ${st}">${STATUS[st]}</span>${e.flagship ? '<span class="fbadge">Flagship</span>' : ''}<img src="${e.photo}" alt="" loading="lazy"></div>`
+      : `<div class="eimg ph"><span class="st ${st}">${STATUS[st]}</span>${e.flagship ? '<span class="fbadge">Flagship</span>' : ''}${initials(e.short || e.title)}</div>`;
     return `<a class="ecard t-${e.type}" href="event.html?id=${encodeURIComponent(e.id)}">
       ${pic}
       <div class="ebody">
