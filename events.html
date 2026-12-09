@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | ACM KLH Bachupally</title>
+<meta name="description" content="Search every ACM KLH event and see what is coming up next.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* apply the saved theme before the page paints (default: the device setting) */
+  (function () { var t; try { t = localStorage.getItem('acmTheme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { if (sessionStorage.getItem('acmIntroSeen')) document.documentElement.classList.add('intro-seen'); } catch (e) {} })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo-lockup.png" alt="ACM Student Chapter, KL University Bachupally Campus" width="119" height="66"></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a href="awards.html">Awards</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-rtbMG8nF6nN5DlVRtuxzi9z8mf1Flifm5DpTTavdOu3w1g/viewform">Join ACM KLH <span class="arr">→</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="events.html" aria-current="page">Events</a>
+    <a href="awards.html">Awards</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="team.html">Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / Events</div>
+      <h1>Every event, <em>past and upcoming</em>.</h1>
+      <p>Search all of our hackathons, workshops, talks and outreach, see what is coming up next, and open any event for the full story.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:48px">
+    <div class="wrap">
+      <div class="nextup" id="nextup"></div>
+      <div class="ev-tools" role="search">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <label class="sr-only" for="q">Search events</label>
+          <input id="q" type="search" placeholder="Search events, speakers, venues…  (press / to focus)" autocomplete="off">
+          <button class="clear" id="qclear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <label class="sr-only" for="ftype">Category</label>
+        <select id="ftype"><option value="all">All categories</option></select>
+        <label class="sr-only" for="fyear">Year</label>
+        <select id="fyear"><option value="all">All years</option></select>
+      </div>
+      <div class="status-tabs" role="group" aria-label="Show events by time">
+        <button type="button" data-s="all" aria-pressed="true">All <b>0</b></button>
+        <button type="button" data-s="past" aria-pressed="false">Past <b>0</b></button>
+        <button type="button" data-s="present" aria-pressed="false">Present <b>0</b></button>
+        <button type="button" data-s="future" aria-pressed="false">Future <b>0</b></button>
+      </div>
+      <p class="results-line" id="resultsLine" aria-live="polite"></p>
+      <div class="egrid" id="egrid"></div>
+
+      <!-- Event posters: keep or remove after checking with Samrat (delete from here to the end of the .posters block) -->
+      <div class="sub-head" id="posters">
+        <h3>Event posters</h3>
+        <span class="mono">2026 programme</span>
+      </div>
+      <div class="posters">
+        <button class="poster" type="button" data-full="img/poster-ai-student-summit.jpg" data-cap="ACM AI Student Summit, 27–28 Feb 2026"><img src="img/poster-ai-student-summit.jpg" alt="Poster: ACM AI Student Summit" loading="lazy"></button>
+        <button class="poster" type="button" data-full="img/poster-architecture-to-cloud.jpg" data-cap="Architecture to Cloud, five-day international workshop, 5–8 Aug 2026"><img src="img/poster-architecture-to-cloud.jpg" alt="Poster: Five Days International Workshop, Architecture to Cloud, 5–8 August 2026, Dr. IR. Malathy Batumalay" loading="lazy"></button>
+        <button class="poster" type="button" data-full="img/poster-role-of-indian-industry.jpg" data-cap="Global Opportunities and Technology Trends: Role of Indian Industry, 5 Aug 2026"><img src="img/poster-role-of-indian-industry.jpg" alt="Poster: Role of Indian Industry, guest lecture by Rtn. P. Chandan Kumar, 5 August 2026" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>ACM KLH Bachupally</h4>
+      <p style="margin:0;max-width:34ch">Official ACM Student Chapter of KL University, Bachupally Campus, Hyderabad, Telangana.</p>
+    </div>
+    <div><h4>Chapter</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#journey">Our journey</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><h4>Programmes</h4><ul><li><a href="events.html">Events</a></li><li><a href="events.html?status=future">Upcoming</a></li><li><a href="awards.html">Awards</a></li><li><a href="contact.html">Membership</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/acm_klh/">Instagram</a></li><li><a href="https://www.linkedin.com/company/klhbachupallyacm/">LinkedIn</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe-rtbMG8nF6nN5DlVRtuxzi9z8mf1Flifm5DpTTavdOu3w1g/viewform">Join ACM</a></li></ul></div>
+    <div class="legal"><span>© 2026 ACM KLH Bachupally</span><span class="mono">Designed and developed by the ACM KLH web team</span></div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/events.js"></script>
+</body>
+</html>

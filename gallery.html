@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | ACM KLH Bachupally</title>
+<meta name="description" content="Photos from ACM KLH Bachupally events.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* apply the saved theme before the page paints (default: the device setting) */
+  (function () { var t; try { t = localStorage.getItem('acmTheme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { if (sessionStorage.getItem('acmIntroSeen')) document.documentElement.classList.add('intro-seen'); } catch (e) {} })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo-lockup.png" alt="ACM Student Chapter, KL University Bachupally Campus" width="119" height="66"></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="events.html">Events</a>
+      <a href="awards.html">Awards</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-rtbMG8nF6nN5DlVRtuxzi9z8mf1Flifm5DpTTavdOu3w1g/viewform">Join ACM KLH <span class="arr">→</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="events.html">Events</a>
+    <a href="awards.html">Awards</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+    <a href="team.html">Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / Gallery</div>
+      <h1>Moments from <em>the chapter</em>.</h1>
+      <p>Hackathons, summits, celebrations and the people behind them. Select any photo to see it full size.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:48px">
+    <div class="wrap">
+      <div class="collage">
+        <button class="tile w3 h2" type="button" data-full="img/ai-student-summit-2026.jpg"><img src="img/ai-student-summit-2026.jpg" alt="ACM AI Student Summit 2026" loading="lazy"><span class="cap2"><b>ACM AI Student Summit 2026</b><span>27–28 Feb 2026 · 750+ teams, 3,500 students</span></span></button>
+        <button class="tile w3" type="button" data-full="img/sawit-ai-2025.jpg"><img src="img/sawit-ai-2025.jpg" alt="SAWiT.AI Hackathon" loading="lazy"><span class="cap2"><b>SAWiT.AI Hackathon</b><span>8–18 Feb 2025 · KLH Bachupally</span></span></button>
+        <button class="tile w2" type="button" data-full="img/iit-hyderabad-summit-2026.jpg"><img src="img/iit-hyderabad-summit-2026.jpg" alt="IIT Hyderabad Annual Summit" loading="lazy"><span class="cap2"><b>IIT Hyderabad Annual Summit</b><span>14 Feb 2026 · IIT Hyderabad</span></span></button>
+        <div class="tile word w1" aria-hidden="true"><b>50</b><span>events since 2023</span></div>
+        <button class="tile w2 h2" type="button" data-full="img/award-coimbatore.jpg"><img src="img/award-coimbatore.jpg" alt="Outstanding Community Service Award" loading="lazy"><span class="cap2"><b>Outstanding Community Service Award</b><span>ACM India Annual Event 2025 · Coimbatore</span></span></button>
+        <button class="tile w2" type="button" data-full="img/innovatexpo-2024.jpg"><img src="img/innovatexpo-2024.jpg" alt="ACMxKLH InnovateXpo 2024" loading="lazy"><span class="cap2"><b>ACMxKLH InnovateXpo 2024</b><span>19 Feb 2024 · 500+ attended</span></span></button>
+        <button class="tile w2" type="button" data-full="img/womens-day-2024.jpg"><img src="img/womens-day-2024.jpg" alt="International Women's Day" loading="lazy"><span class="cap2"><b>International Women's Day</b><span>18 Mar 2024 · KLH Bachupally</span></span></button>
+        <button class="tile w2" type="button" data-full="img/acm-w-formation-2025-crop.jpg"><img src="img/acm-w-formation-2025-crop.jpg" alt="ACM-W chapter formed" loading="lazy"><span class="cap2"><b>ACM-W chapter formed</b><span>28 Mar 2025 · KLH Bachupally</span></span></button>
+        <button class="tile w2" type="button" data-full="img/acm-india-annual-event-2025.jpg"><img src="img/acm-india-annual-event-2025.jpg" alt="ACM India Annual Event 2025" loading="lazy"><span class="cap2"><b>ACM India Annual Event 2025</b><span>PSG College of Technology, Coimbatore</span></span></button>
+        <button class="tile w3" type="button" data-full="img/inauguration-2023.jpg"><img src="img/inauguration-2023.jpg" alt="Grand Inauguration of the chapter" loading="lazy"><span class="cap2"><b>Grand Inauguration of the chapter</b><span>13 Dec 2023 · KLH Bachupally</span></span></button>
+        <button class="tile w3" type="button" data-full="img/architecture-to-cloud-2026.jpg"><img src="img/architecture-to-cloud-2026.jpg" alt="Architecture to Cloud, international workshop" loading="lazy"><span class="cap2"><b>Architecture to Cloud, international workshop</b><span>5–8 Aug 2026 · with INTI International University</span></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>ACM KLH Bachupally</h4>
+      <p style="margin:0;max-width:34ch">Official ACM Student Chapter of KL University, Bachupally Campus, Hyderabad, Telangana.</p>
+    </div>
+    <div><h4>Chapter</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#journey">Our journey</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><h4>Programmes</h4><ul><li><a href="events.html">Events</a></li><li><a href="events.html?status=future">Upcoming</a></li><li><a href="awards.html">Awards</a></li><li><a href="contact.html">Membership</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/acm_klh/">Instagram</a></li><li><a href="https://www.linkedin.com/company/klhbachupallyacm/">LinkedIn</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe-rtbMG8nF6nN5DlVRtuxzi9z8mf1Flifm5DpTTavdOu3w1g/viewform">Join ACM</a></li></ul></div>
+    <div class="legal"><span>© 2026 ACM KLH Bachupally</span><span class="mono">Designed and developed by the ACM KLH web team</span></div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

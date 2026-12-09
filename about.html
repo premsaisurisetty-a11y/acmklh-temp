@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | ACM KLH Bachupally</title>
+<meta name="description" content="About the ACM Student Chapter at KL University, Bachupally Campus, and its journey since 2023.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* apply the saved theme before the page paints (default: the device setting) */
+  (function () { var t; try { t = localStorage.getItem('acmTheme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { if (sessionStorage.getItem('acmIntroSeen')) document.documentElement.classList.add('intro-seen'); } catch (e) {} })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo-lockup.png" alt="ACM Student Chapter, KL University Bachupally Campus" width="119" height="66"></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="events.html">Events</a>
+      <a href="awards.html">Awards</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-rtbMG8nF6nN5DlVRtuxzi9z8mf1Flifm5DpTTavdOu3w1g/viewform">Join ACM KLH <span class="arr">→</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+    <a href="index.html">Home</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="events.html">Events</a>
+    <a href="awards.html">Awards</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="team.html">Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Home</a> / About</div>
+      <h1>A community of builders at <em>KLH Bachupally</em>.</h1>
+      <p>We are a chapter of the Association for Computing Machinery, the world’s largest educational and scientific computing society. Founded with 20 members in December 2023, we now have more than 250.</p>
+    </div>
+  </section>
+
+<section class="block" id="about" style="border-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">About the chapter</span>
+        <h2>A community of more than <em>250</em> student members.</h2>
+      </div>
+      <div class="figures">
+        <div class="fig"><div class="n">250<sup>+</sup></div><p>Student members across computer science and allied programmes</p></div>
+        <div class="fig"><div class="n">50</div><p>Events organised since the chapter was inaugurated</p></div>
+        <div class="fig"><div class="n">500<sup>+</sup></div><p>Participants at InnovateXpo 2024, our largest event</p></div>
+        <div class="fig"><div class="n">1</div><p>National award from ACM India for Outstanding Community Service</p></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:96px">
+        <span class="mono">What we offer</span>
+        <h2>Programmes that build <em>industry-ready</em> skills.</h2>
+      </div>
+      <div class="prog">
+        <article><span class="idx mono">01</span><h3>Hackathons</h3><p>Intensive team challenges on real-world problem statements, including Tech for Good and the ACM AI Student Summit.</p></article>
+        <article><span class="idx mono">02</span><h3>Workshops</h3><p>Practical training in cloud, Kubernetes, generative AI, Industrial IoT and computer vision.</p></article>
+        <article><span class="idx mono">03</span><h3>Expert talks</h3><p>Sessions with researchers and industry leaders on responsible AI, FinTech, security and careers.</p></article>
+        <article><span class="idx mono">04</span><h3>Outreach</h3><p>Programmes such as Hour of Code that have introduced more than 200 school students to programming.</p></article>
+        <article><span class="idx mono">05</span><h3>Competitions</h3><p>Ideathons and coding contests that reward problem-solving, with prizes and certificates.</p></article>
+        <article><span class="idx mono">06</span><h3>ACM-W</h3><p>Our women-in-computing chapter, established in March 2025 to promote diversity in technology.</p></article>
+      </div>
+    </div>
+  </section>
+
+<section class="journey" id="journey" aria-label="Our journey, year by year">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Our journey</span>
+        <h2>Three years, <em>year by year</em>.</h2>
+      </div>
+      <p class="lede-j">Scroll to travel from our inauguration in 2023 to today. Jump to a year, filter by milestones, events, awards or outreach, and open any photo.</p>
+    </div>
+    <div class="jscroll" id="jscroll">
+      <div class="jpin">
+        <div class="jbar">
+          <div class="jyears" id="jyears" role="group" aria-label="Jump to a year"></div>
+          <div class="jfilters" id="jfilters" role="group" aria-label="Filter the timeline">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="milestone" class="k-milestone" aria-pressed="false"><i></i>Milestones</button>
+            <button type="button" data-f="event" class="k-event" aria-pressed="false"><i></i>Events</button>
+            <button type="button" data-f="award" class="k-award" aria-pressed="false"><i></i>Awards</button>
+            <button type="button" data-f="outreach" class="k-outreach" aria-pressed="false"><i></i>Outreach</button>
+          </div>
+        </div>
+        <div class="jstage">
+          <div class="jbig" id="jbig" aria-hidden="true">2023</div>
+          <div class="jtrack" id="jtrack" data-filter="all">
+            <div class="jline" aria-hidden="true"></div>
+            <div class="jfill" id="jfill" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="jfoot">
+          <button type="button" id="jprev" aria-label="Previous moment">←</button>
+          <button type="button" id="jnext" aria-label="Next moment">→</button>
+          <span class="count" id="jcount">01 / 20</span>
+          <div class="track-prog" aria-hidden="true"><i id="jprog"></i></div>
+          <span class="hintj">Scroll to travel through time</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>ACM KLH Bachupally</h4>
+      <p style="margin:0;max-width:34ch">Official ACM Student Chapter of KL University, Bachupally Campus, Hyderabad, Telangana.</p>
+    </div>
+    <div><h4>Chapter</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#journey">Our journey</a></li><li><a href="team.html">Team</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><h4>Programmes</h4><ul><li><a href="events.html">Events</a></li><li><a href="events.html?status=future">Upcoming</a></li><li><a href="awards.html">Awards</a></li><li><a href="contact.html">Membership</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/acm_klh/">Instagram</a></li><li><a href="https://www.linkedin.com/company/klhbachupallyacm/">LinkedIn</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe-rtbMG8nF6nN5DlVRtuxzi9z8mf1Flifm5DpTTavdOu3w1g/viewform">Join ACM</a></li></ul></div>
+    <div class="legal"><span>© 2026 ACM KLH Bachupally</span><span class="mono">Designed and developed by the ACM KLH web team</span></div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/about.js"></script>
+</body>
+</html>

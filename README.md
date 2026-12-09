@@ -1,38 +1,40 @@
 # ACM KLH Bachupally: Official Student Chapter Website
 
-Homepage for the ACM Student Chapter, KL University, Bachupally Campus, Hyderabad.
+Multi-page website for the ACM Student Chapter, KL University, Bachupally Campus, Hyderabad.
 
 ## Run it
-Open `index.html` in Chrome, Edge or Firefox. The page loads Three.js r128 (cdnjs) and Google Fonts
-from the internet; photos and posters load from the `img/` folder next to it, so keep the two together.
+Open `index.html` in a browser, or (better, so every page works exactly as when hosted) run a local server
+in this folder, e.g. `python -m http.server`, and visit http://localhost:8000.
+Deploy by pushing to GitHub Pages, Netlify or Vercel. Three.js and Google Fonts load from the internet.
 
-Deploy: push this folder to GitHub and turn on GitHub Pages, or drag it into Netlify or Vercel.
-
-## What's on the page
-- **Opening:** "ACMKLH" built from 3D cubes in the exact logo colours (sky-blue A and C,
-  crimson K and L, the logo's gradients on M and H). Scroll to burst the cubes and enter.
-- **3D story:** the ACM cubes rearrange into a 3D chart of all 50 chapter events
-  (one cube per event, hover for details), then spell KLH.
-- **Sections:** About and milestones, programmes, featured events with photos, events by year,
-  photo gallery (click to enlarge), 2026 event posters, ACM India award with photos,
-  flagship initiatives, leadership team, membership benefits, social links.
-- **Colours:** every colour is sampled from the ACM x KLH logo.
-- Works on phones (menu button, resized 3D), respects reduced-motion settings,
-  and shows a text fallback when WebGL is unavailable.
-
-## Editing content
-| What | Where in `index.html` |
+## Pages
+| File | What's on it |
 |---|---|
-| Events (date, title, type, venue, attendance) | `EVENTS` array near the bottom |
-| Team | `TEAM` array, just below `EVENTS` |
-| Colours and fonts | `:root` tokens at the top of `<style>` |
-| Gallery and posters | the `#gallery` and `.posters` blocks; images in `img/` |
+| `index.html` | 3D opening, 3D story, Flagship initiatives, chapter figures, ACM India award, next-up countdown, featured events, photo collage, join |
+| `about.html` | About, programmes, interactive journey timeline |
+| `events.html` | Countdown to the next event, search, Past / Present / Future filters, category and year filters, all events, posters |
+| `event.html?id=…` | One event: two-paragraph write-up, details panel, countdown if upcoming, related events |
+| `awards.html` | ACM India award with photos and press, regional programmes |
+| `gallery.html` | Gap-free photo collage (click to enlarge) |
+| `team.html` | Present / Previous team dropdown, 3D dice with LinkedIn, faculty |
+| `contact.html` | Contact details and membership |
+
+## Editing content (one file)
+Everything about events and people lives in **`assets/data.js`**:
+- **Add an upcoming event:** add an object to `EVENTS` with a future `start` date (use `2027-01-15T10:00` for an exact countdown).
+  It appears automatically in the countdown, the Future filter and the 3D chart.
+- **Finish a write-up:** replace the second paragraph in `body` and delete `pending: true`.
+- **Team:** edit `TEAMS.present` / `TEAMS.previous`; put each person's profile URL in `linkedin`.
+- **Faculty:** edit `FACULTY`.
+
+Styles: `assets/site.css` (colours are the `:root` tokens at the top, all sampled from the logo).
+Scripts: `assets/site.js` (shared), plus one per page (`home.js`, `about.js`, `events.js`, `event.js`, `team.js`).
 
 ## Folder
 ```
-index.html
-img/     photos, posters and the logo lockup
-README.md
+index.html  about.html  events.html  event.html  awards.html  gallery.html  team.html  contact.html
+assets/     data.js, site.css, site.js, page scripts
+img/        photos, posters, logo lockup
+favicon.ico  favicon.png  apple-touch-icon.png
 ```
-
 Contact: acmklh@gmail.com · Instagram @acm_klh · LinkedIn: klhbachupallyacm
