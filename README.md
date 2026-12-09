@@ -1,4 +1,4 @@
-# ACM KLH Bachupally: Official Student Chapter Website
+# ACM KLH Bachupally: Official Student Chapter Websitee
 
 Multi-page website for the ACM Student Chapter, KL University, Bachupally Campus, Hyderabad.
 
