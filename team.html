@@ -13,9 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script>
-  /* apply the saved theme before the page paints (default: the device setting) */
+  /* apply the saved theme before the page paints (default: light mode) */
   (function () { var t; try { t = localStorage.getItem('acmTheme'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (t !== 'dark' && t !== 'light') t = 'light';
     document.documentElement.setAttribute('data-theme', t);
     try { if (sessionStorage.getItem('acmIntroSeen')) document.documentElement.classList.add('intro-seen'); } catch (e) {} })();
 </script>

@@ -971,6 +971,9 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 .pg-info { flex-basis: 100%; text-align: center; font-size: 12px; letter-spacing: .06em; color: var(--ink-2); }
 @media (max-width: 520px) { .epager { gap: 6px; } .epager button { height: 38px; min-width: 38px; padding: 0 10px; font-size: 14px; } }
 
+/* shorter opening on phones and touch screens, so a flick does not scroll through empty space */
+@media (max-width: 900px), (pointer: coarse) { .intro { height: 175vh; height: 175dvh; } }
+
 /* ================= dark theme (navy from the logo; sky blue and warm logo accents kept readable) ================= */
 :root[data-theme="dark"] {
   --paper: #0D1828; --paper-2: #14253C; --surface: #132339;

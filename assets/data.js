@@ -227,8 +227,8 @@ const TEAMS = {
       { name: 'Balaji Ummaneni', photo: 'img/team/founding/balaji-ummaneni.jpg', role: 'Vice President', linkedin: '' },
       { name: 'Virinchi Deevi', photo: 'img/team/founding/virinchi-deevi.jpg', role: 'Secretary', linkedin: '' },
       { name: 'U Senthil Kumar', initials: 'SK', photo: 'img/team/founding/u-senthil-kumar.jpg', role: 'Treasurer', linkedin: '' },
-      { name: 'Nisanth', role: 'Member', linkedin: '' },
-      { name: 'Sameer', role: 'Member', linkedin: '' }
+      { name: 'Babbula Nishanth', role: 'Member', photo: 'img/team/founding/babbula-nishanth.jpg', linkedin: '' },
+      { name: 'Sameer Farhad', role: 'Member', photo: 'img/team/founding/sameer-farhad.jpg', linkedin: '' }
     ]
   },
   founding: {

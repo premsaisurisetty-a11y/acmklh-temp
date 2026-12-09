@@ -218,7 +218,7 @@ const UI = (() => {
 })();
 
 
-/* ---------- light / dark theme toggle (remembers the choice; default follows the device) ---------- */
+/* ---------- light / dark theme toggle (remembers the choice; default is light mode) ---------- */
 (function () {
   const root = document.documentElement;
   const sync = () => {
@@ -237,11 +237,6 @@ const UI = (() => {
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('acmTheme', next); } catch (err) { /* private mode: still switches for this page */ }
     sync();
-  });
-  // follow the device setting live, until the visitor picks a theme themselves
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ev => {
-    let saved = null; try { saved = localStorage.getItem('acmTheme'); } catch (err) { /* ignore */ }
-    if (!saved) { root.setAttribute('data-theme', ev.matches ? 'dark' : 'light'); sync(); }
   });
   sync();
 })();

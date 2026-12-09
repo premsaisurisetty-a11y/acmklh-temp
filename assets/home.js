@@ -318,7 +318,7 @@ const sortKey = () => 0; // already in date order
     p = Math.min(Math.max(scrollY / span, 0), 1);
     pin.style.setProperty('--p', p.toFixed(4));
     pin.style.setProperty('--ui', (1 - smooth(0.02, 0.22, p)).toFixed(3));
-        pin.style.setProperty('--fade', (1 - smooth(0.72, 0.98, p)).toFixed(3));
+        pin.style.setProperty('--fade', (1 - smooth(0.62, 0.9, p)).toFixed(3));
   }
   let entered = false;
   function enterSite() {
@@ -332,7 +332,7 @@ const sortKey = () => 0; // already in date order
     try { sessionStorage.setItem('acmIntroSeen', '1'); } catch (e) { /* storage unavailable */ }
     removeEventListener('scroll', onScroll);
   }
-  addEventListener('scroll', () => { if (!entered && scrollY >= sec.offsetTop + sec.offsetHeight - 2) enterSite(); }, { passive: true });
+  addEventListener('scroll', () => { if (!entered && scrollY >= sec.offsetTop + (sec.offsetHeight - innerHeight) * 0.9) enterSite(); }, { passive: true });
   if (document.documentElement.classList.contains('intro-seen')) { entered = true; sec.style.display = 'none'; }
   else addEventListener('scroll', onScroll, { passive: true });
   onScroll();
